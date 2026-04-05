@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海斗 | Kaito Link</title>
+  <meta name="description" content="リキッドグラス風の自己紹介・リンクページ。Web上で編集可能。" />
+  <style>
+    :root{
+      --bg-top:#f8fbff;
+      --bg-mid:#eaf1f7;
+      --bg-bottom:#dfe8f2;
+
+      --text:#0f172a;
+      --muted:#5b6678;
+      --glass-border:rgba(255,255,255,.78);
+      --glass-shadow:0 18px 54px rgba(18,31,53,.10);
+      --strong-shadow:0 20px 40px rgba(15,23,42,.12);
+
+      --accent-rgb: 75, 122, 255;
+      --accent:#4b7aff;
+
+      --radius-xl:38px;
+      --radius-lg:28px;
+      --radius-md:20px;
+      --radius-sm:16px;
+      --pill:999px;
+
+      --blur:22px;
+      --max-width:1080px;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{
+      margin:0;
+      padding:0;
+      min-height:100%;
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 22%),
+        radial-gradient(circle at 84% 16%, rgba(var(--accent-rgb),.14) 0%, rgba(var(--accent-rgb),0) 24%),
+        radial-gradient(circle at 52% 86%, rgba(199,218,238,.50) 0%, rgba(199,218,238,0) 24%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-mid) 38%, var(--bg-bottom));
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      z-index:0;
+      pointer-events:none;
+      border-radius:50%;
+      filter:blur(20px);
+      opacity:.78;
+    }
+
+    body::before{
+      width:360px;
+      height:360px;
+      top:-70px;
+      left:-50px;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(var(--accent-rgb),.12));
+    }
+
+    body::after{
+      width:320px;
+      height:320px;
+      right:-70px;
+      bottom:-60px;
+      background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.96), rgba(var(--accent-rgb),.10));
+    }
+
+    a{color:inherit;text-decoration:none;}
+    button,input,textarea,select{font:inherit;}
+
+    .page{
+      position:relative;
+      z-index:1;
+      width:min(calc(100% - 24px), var(--max-width));
+      margin:0 auto;
+      padding:24px 0 84px;
+    }
+
+    .glass{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      border:1px solid var(--glass-border);
+      background:linear-gradient(180deg, rgba(255,255,255,.64), rgba(255,255,255,.40));
+      box-shadow:var(--glass-shadow);
+      backdrop-filter:blur(var(--blur)) saturate(150%);
+      -webkit-backdrop-filter:blur(var(--blur)) saturate(150%);
+    }
+
+    .glass::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,0) 34%),
+        linear-gradient(120deg, rgba(255,255,255,.24), rgba(255,255,255,0) 42%);
+      z-index:-1;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 2px 20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-mark{
+      width:46px;
+      height:46px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(255,255,255,.84);
+      box-shadow:0 12px 28px rgba(30,41,59,.08);
+      font-size:18px;
+      flex:0 0 auto;
+    }
+
+    .brand-copy{
+      min-width:0;
+    }
+
+    .brand-copy strong{
+      display:block;
+      font-size:18px;
+      letter-spacing:-.03em;
+    }
+
+    .brand-copy span{
+      display:block;
+      margin-top:2px;
+      color:var(--muted);
+      font-size:13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .status-pill,
+    .header-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius:var(--pill);
+      padding:10px 14px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 10px 26px rgba(30,41,59,.08);
+      white-space:nowrap;
+    }
+
+    .status-pill{
+      font-size:13px;
+      color:#1f2937;
+    }
+
+    .status-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:#22c55e;
+      box-shadow:0 0 0 5px rgba(34,197,94,.12);
+    }
+
+    .header-btn{
+      font-size:13px;
+      font-weight:800;
+      cursor:pointer;
+      color:#111827;
+    }
+
+    .main-shell{
+      border-radius:42px;
+      padding:18px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1.12fr .88fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .stack{
+      display:grid;
+      gap:18px;
+    }
+
+    .card{
+      border-radius:32px;
+      padding:22px;
+    }
+
+    .hero-card{
+      padding:24px;
+    }
+
+    .profile-head{
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .avatar-shell{
+      width:102px;
+      height:102px;
+      padding:4px;
+      border-radius:50%;
+      background:linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,255,255,.48));
+      box-shadow:0 16px 36px rgba(15,23,42,.10);
+      flex:0 0 auto;
+    }
+
+    .avatar{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,.98), rgba(216,230,245,.82));
+      color:#0f172a;
+      font-size:34px;
+      font-weight:850;
+      letter-spacing:-.04em;
+      user-select:none;
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .name-wrap{
+      min-width:0;
+      padding-top:2px;
+    }
+
+    .name-wrap h1{
+      margin:0;
+      font-size:clamp(34px, 5vw, 60px);
+      line-height:.92;
+      letter-spacing:-.07em;
+    }
+
+    .handle{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+      word-break:break-word;
+    }
+
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .meta-pill{
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.56);
+      border:1px solid rgba(255,255,255,.84);
+      box-shadow:0 8px 18px rgba(15,23,42,.05);
+      font-size:12px;
+      font-weight:800;
+      color:#334155;
+    }
+
+    .intro-box{
+      margin-top:4px;
+      padding:18px;
+      border-radius:28px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 12px 24px rgba(15,23,42,.05);
+    }
+
+    .section-label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(15,23,42,.05);
+      border:1px solid rgba(15,23,42,.08);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:#334155;
+    }
+
+    .intro-text{
+      margin:0;
+      white-space:pre-line;
+      font-size:clamp(23px,3.7vw,36px);
+      line-height:1.34;
+      letter-spacing:-.048em;
+    }
+
+    .bio{
+      margin:16px 0 0;
+      color:#344153;
+      font-size:15px;
+      line-height:1.86;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .tag{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.56);
+      border:1px solid rgba(255,255,255,.84);
+      box-shadow:0 8px 18px rgba(15,23,42,.05);
+      font-size:13px;
+      font-weight:800;
+      color:#1f2937;
+    }
+
+    .cta-stack{
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .cta-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .mini-link,
+    .floating-edit{
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      will-change:transform;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .mini-link:hover,
+    .floating-edit:hover{
+      transform:translateY(-2px);
+      box-shadow:0 20px 32px rgba(15,23,42,.11);
+    }
+
+    .primary-btn,
+    .secondary-btn{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      border-radius:24px;
+      padding:16px 18px;
+      border:1px solid rgba(255,255,255,.86);
+      box-shadow:0 16px 28px rgba(15,23,42,.08);
+      min-height:78px;
+    }
+
+    .primary-btn{
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.70));
+    }
+
+    .secondary-btn{
+      background:rgba(255,255,255,.48);
+    }
+
+    .btn-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .btn-icon{
+      width:44px;
+      height:44px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      background:rgba(var(--accent-rgb),.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+    }
+
+    .btn-icon svg{
+      width:19px;
+      height:19px;
+      fill:#111827;
+    }
+
+    .btn-copy{
+      min-width:0;
+    }
+
+    .btn-copy strong{
+      display:block;
+      font-size:15px;
+      letter-spacing:-.02em;
+    }
+
+    .btn-copy span{
+      display:block;
+      margin-top:2px;
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .arrow{
+      flex:0 0 auto;
+      font-size:20px;
+      color:#64748b;
+      line-height:1;
+    }
+
+    .visual-card{
+      min-height:330px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .orb.one{
+      width:220px;height:220px;right:-50px;top:-34px;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.96), rgba(var(--accent-rgb),.16));
+      opacity:.94;
+    }
+
+    .orb.two{
+      width:320px;height:320px;left:-96px;bottom:-110px;
+      background:radial-gradient(circle at 40% 40%, rgba(255,255,255,.88), rgba(var(--accent-rgb),.18));
+      opacity:.84;
+    }
+
+    .orb.three{
+      width:128px;height:128px;right:32px;bottom:28px;
+      background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.96), rgba(228,240,250,.7));
+      opacity:.92;
+    }
+
+    .ring{
+      position:absolute;
+      left:26px;
+      bottom:34px;
+      width:190px;
+      height:190px;
+      border-radius:50%;
+      border:22px solid rgba(255,255,255,.48);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.62);
+      opacity:.94;
+    }
+
+    .visual-copy{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:flex-end;
+      height:100%;
+    }
+
+    .visual-box{
+      max-width:360px;
+      padding:18px;
+      border-radius:28px;
+    }
+
+    .visual-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      margin-bottom:12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      background:rgba(255,255,255,.54);
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 10px 22px rgba(15,23,42,.06);
+    }
+
+    .visual-box h2{
+      margin:0;
+      font-size:clamp(26px,4vw,36px);
+      line-height:1.14;
+      letter-spacing:-.05em;
+    }
+
+    .visual-box p{
+      margin:10px 0 0;
+      color:#394659;
+      line-height:1.75;
+      font-size:14px;
+    }
+
+    .panel-grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:1fr;
+    }
+
+    .mini-card h3{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.03em;
+    }
+
+    .mini-card p{
+      margin:10px 0 0;
+      color:#4d5867;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .mini-links{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .mini-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:13px 14px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.80);
+      background:rgba(255,255,255,.48);
+      box-shadow:0 10px 20px rgba(15,23,42,.05);
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .floating-edit{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:30;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.86);
+      background:rgba(255,255,255,.68);
+      box-shadow:0 18px 36px rgba(15,23,42,.14);
+      backdrop-filter:blur(18px) saturate(160%);
+      -webkit-backdrop-filter:blur(18px) saturate(160%);
+      font-weight:900;
+      color:#111827;
+    }
+
+    .floating-edit strong{font-size:14px;}
+
+    .editor-overlay{
+      position:fixed;
+      inset:0;
+      z-index:40;
+      background:rgba(15,23,42,.18);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .18s ease;
+    }
+
+    .editor-overlay.active{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .editor-panel{
+      position:fixed;
+      top:0;
+      right:0;
+      width:min(94vw, 460px);
+      height:100dvh;
+      z-index:50;
+      padding:12px;
+      transform:translateX(104%);
+      transition:transform .22s ease;
+    }
+
+    .editor-panel.active{
+      transform:translateX(0);
+    }
+
+    .editor-shell{
+      height:100%;
+      border-radius:34px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .editor-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .editor-head h3{
+      margin:0;
+      font-size:25px;
+      line-height:1.04;
+      letter-spacing:-.05em;
+    }
+
+    .editor-head p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.62;
+    }
+
+    .icon-btn{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.86);
+      background:rgba(255,255,255,.62);
+      box-shadow:0 10px 20px rgba(15,23,42,.06);
+      cursor:pointer;
+      color:#111827;
+    }
+
+    .editor-scroll{
+      overflow:auto;
+      padding-right:2px;
+      display:grid;
+      gap:12px;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+    }
+
+    .field label{
+      font-size:13px;
+      font-weight:800;
+      color:#334155;
+    }
+
+    .field input,
+    .field textarea,
+    .field select{
+      width:100%;
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.70);
+      color:#0f172a;
+      border-radius:18px;
+      padding:14px;
+      outline:none;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+    }
+
+    .field textarea{
+      min-height:94px;
+      resize:vertical;
+      line-height:1.65;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus{
+      border-color:rgba(var(--accent-rgb),.30);
+      box-shadow:0 0 0 4px rgba(var(--accent-rgb),.10);
+    }
+
+    .small-help{
+      color:#64748b;
+      font-size:12px;
+      line-height:1.56;
+    }
+
+    .editor-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .action-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .action-btn{
+      border:1px solid rgba(255,255,255,.86);
+      border-radius:18px;
+      padding:14px;
+      background:rgba(255,255,255,.72);
+      color:#111827;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 12px 24px rgba(15,23,42,.08);
+    }
+
+    .action-btn.primary{
+      background:#0f172a;
+      color:#fff;
+      border-color:#0f172a;
+    }
+
+    .action-btn.subtle{
+      background:rgba(255,255,255,.54);
+    }
+
+    .hidden{display:none !important;}
+
+    @media (max-width:900px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:600px){
+      .page{
+        width:min(calc(100% - 18px), var(--max-width));
+        padding-top:18px;
+      }
+      .topbar{
+        align-items:flex-start;
+      }
+      .header-actions{
+        width:100%;
+        justify-content:flex-start;
+      }
+      .main-shell{
+        border-radius:32px;
+        padding:14px;
+      }
+      .card{
+        border-radius:26px;
+        padding:16px;
+      }
+      .hero-card{
+        padding:18px;
+      }
+      .avatar-shell{
+        width:86px;
+        height:86px;
+      }
+      .cta-grid,
+      .editor-row,
+      .action-row{
+        grid-template-columns:1fr;
+      }
+      .floating-edit{
+        right:12px;
+        bottom:12px;
+        padding:13px 14px;
+      }
+      .editor-panel{
+        width:100vw;
+        padding:10px;
+      }
+      .editor-shell{
+        border-radius:24px;
+      }
+    }
+
+    @media (prefers-reduced-motion:no-preference){
+      .orb.one{animation:floaty 9s ease-in-out infinite;}
+      .orb.two{animation:floaty 12s ease-in-out infinite reverse;}
+      .orb.three{animation:floaty 8s ease-in-out infinite;}
+      .ring{animation:floaty 11s ease-in-out infinite;}
+    }
+
+    @keyframes floaty{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-10px);}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-copy">
+          <strong id="siteLabel">Kaito Link</strong>
+          <span id="siteSubLabel">almost complete liquid glass profile</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusText">Xにつながります</span>
+        </div>
+        <button class="header-btn" id="copyXButton" type="button">🔗 Xリンクをコピー</button>
+      </div>
+    </header>
+
+    <main class="glass main-shell">
+      <div class="layout">
+        <section class="stack">
+          <article class="glass card hero-card">
+            <div class="profile-head">
+              <div class="avatar-shell">
+                <div class="avatar" id="avatarArea">海</div>
+              </div>
+
+              <div class="name-wrap">
+                <h1 id="nameText">海斗</h1>
+                <div class="handle" id="handleText">@kuon_kaito16</div>
+                <div class="meta-row">
+                  <span class="meta-pill" id="metaOne">PROFILE</span>
+                  <span class="meta-pill" id="metaTwo">EDITABLE</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="intro-box">
+              <div class="section-label">自己紹介</div>
+              <p class="intro-text" id="introText">ガジェット・スマホ好きの高校生📱
+最推し：星街すいせい
+推し：🌸🌽🍙🥐</p>
+            </div>
+
+            <p class="bio" id="bioText">アイコンや自己紹介文、Xのリンクはこのページ上の編集ボタンからあとで自由に変更できます。見た目はなるべく崩さず、扱いやすい形にしています。</p>
+
+            <div class="tag-row" id="tagRow"></div>
+
+            <div class="cta-stack">
+              <a class="primary-btn" id="primaryButton" href="https://x.com/kuon_kaito16?s=21" target="_blank" rel="noopener noreferrer">
+                <div class="btn-left">
+                  <div class="btn-icon" id="primaryIcon"></div>
+                  <div class="btn-copy">
+                    <strong id="primaryTitle">Xはここから</strong>
+                    <span id="primarySubtitle">久遠 海斗のアカウントへ移動</span>
+                  </div>
+                </div>
+                <div class="arrow">↗</div>
+              </a>
+
+              <div class="cta-grid">
+                <button class="secondary-btn" id="editProfileButton" type="button">
+                  <div class="btn-left">
+                    <div class="btn-icon">✏️</div>
+                    <div class="btn-copy">
+                      <strong>ページを編集</strong>
+                      <span>Web上で中身を変更</span>
+                    </div>
+                  </div>
+                  <div class="arrow">→</div>
+                </button>
+
+                <button class="secondary-btn" id="downloadSettingsButton" type="button">
+                  <div class="btn-left">
+                    <div class="btn-icon">⬇️</div>
+                    <div class="btn-copy">
+                      <strong>設定を保存</strong>
+                      <span>JSONとして書き出す</span>
+                    </div>
+                  </div>
+                  <div class="arrow">→</div>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass card mini-card">
+            <h3 id="miniTitle">あとで育てやすい土台</h3>
+            <p id="miniBody">今は自己紹介とX導線を主役にしています。あとからYouTube、Discord、note、ブログ、固定ポストなどを自然に追加しやすい構造です。</p>
+
+            <div class="mini-links" id="miniLinks"></div>
+          </article>
+        </section>
+
+        <section class="stack">
+          <article class="glass card visual-card">
+            <div class="orb one"></div>
+            <div class="orb two"></div>
+            <div class="orb three"></div>
+            <div class="ring"></div>
+
+            <div class="visual-copy">
+              <div class="glass visual-box">
+                <div class="visual-pill" id="visualPill">Customizable</div>
+                <h2 id="visualTitle">公開したあとも、自分で育てられるプロフィールページ。</h2>
+                <p id="visualBody">文章、タグ、アイコン、Xリンク、アクセント色をこのページ上で変更できます。保存した設定はこのブラウザに残り、JSONで書き出して別端末へ持っていくこともできます。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass card mini-card">
+            <h3>今の完成度でできること</h3>
+            <p>見た目はかなり完成系寄りにしつつ、静的サイトのままで編集機能も持たせています。サーバーなしでも始めやすい、かなりバランスのいい形です。</p>
+            <div class="mini-links">
+              <a class="mini-link" id="openXMini" href="https://x.com/kuon_kaito16?s=21" target="_blank" rel="noopener noreferrer">
+                <span>今のXを開く</span>
+                <span class="arrow">↗</span>
+              </a>
+              <button class="mini-link" id="importSettingsButton" type="button">
+                <span>設定JSONを読み込む</span>
+                <span class="arrow">↗</span>
+              </button>
+              <button class="mini-link" id="resetAllButton" type="button">
+                <span>初期状態に戻す</span>
+                <span class="arrow">↺</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <div class="footer-note" id="footerNote">single-file html / mobile friendly / editable / exportable</div>
+  </div>
+
+  <button class="floating-edit" id="openEditor" type="button">
+    <span>⚙️</span>
+    <strong>カスタマイズ</strong>
+  </button>
+
+  <div class="editor-overlay" id="editorOverlay"></div>
+
+  <aside class="editor-panel" id="editorPanel" aria-hidden="true">
+    <div class="glass editor-shell">
+      <div class="editor-head">
+        <div>
+          <h3>カスタマイズ</h3>
+          <p>中身を変えて保存できます。さらにJSON書き出しで、設定を別端末へ持っていくこともできます。</p>
+        </div>
+        <button class="icon-btn" id="closeEditor" type="button" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="editor-scroll">
+        <div class="field">
+          <label for="editName">名前</label>
+          <input id="editName" type="text" />
+        </div>
+
+        <div class="editor-row">
+          <div class="field">
+            <label for="editHandle">ハンドル / ID</label>
+            <input id="editHandle" type="text" />
+          </div>
+          <div class="field">
+            <label for="editAccent">アクセント色</label>
+            <select id="editAccent">
+              <option value="75,122,255">ブルー</option>
+              <option value="83,183,255">ライトブルー</option>
+              <option value="34,197,94">グリーン</option>
+              <option value="168,85,247">パープル</option>
+              <option value="244,114,182">ピンク</option>
+              <option value="15,23,42">ブラック</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editIntro">一番上の自己紹介欄</label>
+          <textarea id="editIntro"></textarea>
+          <div class="small-help">改行はそのまま表示されます。</div>
+        </div>
+
+        <div class="field">
+          <label for="editBio">補足文</label>
+          <textarea id="editBio"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editXLink">Xのリンク</label>
+          <input id="editXLink" type="url" />
+        </div>
+
+        <div class="editor-row">
+          <div class="field">
+            <label for="editPrimaryTitle">Xボタンのタイトル</label>
+            <input id="editPrimaryTitle" type="text" />
+          </div>
+          <div class="field">
+            <label for="editPrimarySubtitle">Xボタンの補足</label>
+            <input id="editPrimarySubtitle" type="text" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editTags">タグ</label>
+          <input id="editTags" type="text" />
+          <div class="small-help">カンマ区切り。例：ガジェット, スマホ, 高校生, ホロライブ</div>
+        </div>
+
+        <div class="field">
+          <label for="editAvatarUrl">アイコン画像URL</label>
+          <input id="editAvatarUrl" type="url" placeholder="https://..." />
+        </div>
+
+        <div class="field">
+          <label for="editAvatarFile">アイコン画像をアップロード</label>
+          <input id="editAvatarFile" type="file" accept="image/*" />
+          <div class="small-help">URLでもアップロードでも変更できます。アップロード画像はこのブラウザに保存されます。</div>
+        </div>
+
+        <div class="field">
+          <label for="editVisualTitle">右側の見出し</label>
+          <input id="editVisualTitle" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="editVisualBody">右側の説明文</label>
+          <textarea id="editVisualBody"></textarea>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn subtle" id="downloadJsonButton" type="button">設定を書き出す</button>
+        <button class="action-btn primary" id="saveConfig" type="button">保存する</button>
+      </div>
+    </div>
+  </aside>
+
+  <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+
+  <script>
+    const STORAGE_KEY = "kaito-almost-complete-profile-v1";
+
+    const iconSvgs = {
+      x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.26l-4.9-7.45L5.52 22H2.4l7.23-8.27L.8 2h6.41l4.43 6.78L18.9 2Zm-1.1 18h1.73L6.26 3.9H4.4L17.8 20Z"/></svg>`
+    };
+
+    const defaultConfig = {
+      siteLabel: "Kaito Link",
+      siteSubLabel: "almost complete liquid glass profile",
+      statusText: "Xにつながります",
+      name: "海斗",
+      handle: "@kuon_kaito16",
+      metaOne: "PROFILE",
+      metaTwo: "EDITABLE",
+      intro: "ガジェット・スマホ好きの高校生📱\n最推し：星街すいせい\n推し：🌸🌽🍙🥐",
+      bio: "アイコンや自己紹介文、Xのリンクはこのページ上の編集ボタンからあとで自由に変更できます。見た目はなるべく崩さず、扱いやすい形にしています。",
+      tags: ["ガジェット", "スマホ", "高校生", "ホロライブ"],
+      xLink: "https://x.com/kuon_kaito16?s=21",
+      primaryTitle: "Xはここから",
+      primarySubtitle: "久遠 海斗のアカウントへ移動",
+      avatarUrl: "",
+      avatarUploadData: "",
+      accentRgb: "75,122,255",
+      visualPill: "Customizable",
+      visualTitle: "公開したあとも、自分で育てられるプロフィールページ。",
+      visualBody: "文章、タグ、アイコン、Xリンク、アクセント色をこのページ上で変更できます。保存した設定はこのブラウザに残り、JSONで書き出して別端末へ持っていくこともできます。",
+      miniTitle: "あとで育てやすい土台",
+      miniBody: "今は自己紹介とX導線を主役にしています。あとからYouTube、Discord、note、ブログ、固定ポストなどを自然に追加しやすい構造です。",
+      footerNote: "single-file html / mobile friendly / editable / exportable"
+    };
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return { ...defaultConfig };
+        return { ...defaultConfig, ...JSON.parse(saved) };
+      } catch {
+        return { ...defaultConfig };
+      }
+    }
+
+    let config = loadConfig();
+
+    const $ = (id) => document.getElementById(id);
+
+    function saveConfigToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    }
+
+    function applyAccent(rgb) {
+      document.documentElement.style.setProperty("--accent-rgb", rgb);
+      document.documentElement.style.setProperty("--accent", `rgb(${rgb})`);
+    }
+
+    function render() {
+      $("siteLabel").textContent = config.siteLabel;
+      $("siteSubLabel").textContent = config.siteSubLabel;
+      $("statusText").textContent = config.statusText;
+      $("nameText").textContent = config.name;
+      $("handleText").textContent = config.handle;
+      $("metaOne").textContent = config.metaOne;
+      $("metaTwo").textContent = config.metaTwo;
+      $("introText").textContent = config.intro;
+      $("bioText").textContent = config.bio;
+      $("primaryTitle").textContent = config.primaryTitle;
+      $("primarySubtitle").textContent = config.primarySubtitle;
+      $("primaryButton").href = config.xLink;
+      $("openXMini").href = config.xLink;
+      $("visualPill").textContent = config.visualPill;
+      $("visualTitle").textContent = config.visualTitle;
+      $("visualBody").textContent = config.visualBody;
+      $("miniTitle").textContent = config.miniTitle;
+      $("miniBody").textContent = config.miniBody;
+      $("footerNote").textContent = config.footerNote;
+      $("primaryIcon").innerHTML = iconSvgs.x;
+
+      applyAccent(config.accentRgb || defaultConfig.accentRgb);
+
+      $("tagRow").innerHTML = (config.tags || [])
+        .filter(Boolean)
+        .map(tag => `<span class="tag">${escapeHtml(tag.trim())}</span>`)
+        .join("");
+
+      $("miniLinks").innerHTML = `
+        <a class="mini-link" href="${config.xLink}" target="_blank" rel="noopener noreferrer">
+          <span>今のXを開く</span>
+          <span class="arrow">↗</span>
+        </a>
+        <button class="mini-link" id="innerCopyXButton" type="button">
+          <span>Xリンクをコピー</span>
+          <span class="arrow">⧉</span>
+        </button>
+      `;
+
+      const avatarArea = $("avatarArea");
+      const imgSrc = config.avatarUploadData || config.avatarUrl;
+      if (imgSrc) {
+        avatarArea.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(config.name)}のアイコン">`;
+      } else {
+        avatarArea.textContent = (config.name || "海").trim().charAt(0) || "海";
+      }
+
+      const innerCopy = $("innerCopyXButton");
+      if (innerCopy) innerCopy.addEventListener("click", copyXLink);
+    }
+
+    function syncInputs() {
+      $("editName").value = config.name;
+      $("editHandle").value = config.handle;
+      $("editAccent").value = config.accentRgb;
+      $("editIntro").value = config.intro;
+      $("editBio").value = config.bio;
+      $("editXLink").value = config.xLink;
+      $("editPrimaryTitle").value = config.primaryTitle;
+      $("editPrimarySubtitle").value = config.primarySubtitle;
+      $("editTags").value = (config.tags || []).join(", ");
+      $("editAvatarUrl").value = config.avatarUrl;
+      $("editVisualTitle").value = config.visualTitle;
+      $("editVisualBody").value = config.visualBody;
+      $("editAvatarFile").value = "";
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function openEditor() {
+      $("editorOverlay").classList.add("active");
+      $("editorPanel").classList.add("active");
+      $("editorPanel").setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+      syncInputs();
+    }
+
+    function closeEditor() {
+      $("editorOverlay").classList.remove("active");
+      $("editorPanel").classList.remove("active");
+      $("editorPanel").setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+
+    function collectInputs() {
+      config.name = $("editName").value.trim() || defaultConfig.name;
+      config.handle = $("editHandle").value.trim() || defaultConfig.handle;
+      config.accentRgb = $("editAccent").value || defaultConfig.accentRgb;
+      config.intro = $("editIntro").value.trim() || defaultConfig.intro;
+      config.bio = $("editBio").value.trim() || defaultConfig.bio;
+      config.xLink = $("editXLink").value.trim() || defaultConfig.xLink;
+      config.primaryTitle = $("editPrimaryTitle").value.trim() || defaultConfig.primaryTitle;
+      config.primarySubtitle = $("editPrimarySubtitle").value.trim() || defaultConfig.primarySubtitle;
+      config.tags = $("editTags").value.split(",").map(v => v.trim()).filter(Boolean);
+      config.avatarUrl = $("editAvatarUrl").value.trim();
+      config.visualTitle = $("editVisualTitle").value.trim() || defaultConfig.visualTitle;
+      config.visualBody = $("editVisualBody").value.trim() || defaultConfig.visualBody;
+    }
+
+    function downloadConfigJson() {
+      const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kaito-profile-settings.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyXLink() {
+      try {
+        await navigator.clipboard.writeText(config.xLink);
+        alert("Xリンクをコピーしました。");
+      } catch {
+        alert("コピーできませんでした。");
+      }
+    }
+
+    function resetAll() {
+      config = { ...defaultConfig };
+      localStorage.removeItem(STORAGE_KEY);
+      applyAccent(config.accentRgb);
+      render();
+      syncInputs();
+      alert("初期状態に戻しました。");
+    }
+
+    $("openEditor").addEventListener("click", openEditor);
+    $("editProfileButton").addEventListener("click", openEditor);
+    $("closeEditor").addEventListener("click", closeEditor);
+    $("editorOverlay").addEventListener("click", closeEditor);
+    $("copyXButton").addEventListener("click", copyXLink);
+    $("downloadSettingsButton").addEventListener("click", downloadConfigJson);
+    $("downloadJsonButton").addEventListener("click", () => {
+      collectInputs();
+      render();
+      saveConfigToStorage();
+      downloadConfigJson();
+    });
+
+    $("saveConfig").addEventListener("click", () => {
+      collectInputs();
+      saveConfigToStorage();
+      render();
+      closeEditor();
+    });
+
+    $("resetAllButton").addEventListener("click", resetAll);
+
+    $("importSettingsButton").addEventListener("click", () => {
+      $("importJsonInput").click();
+    });
+
+    $("importJsonInput").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        config = { ...defaultConfig, ...parsed };
+        saveConfigToStorage();
+        render();
+        syncInputs();
+        alert("設定JSONを読み込みました。");
+      } catch {
+        alert("JSONの読み込みに失敗しました。");
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    $("editAvatarFile").addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        config.avatarUploadData = reader.result;
+        config.avatarUrl = "";
+        $("editAvatarUrl").value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeEditor();
+    });
+
+    render();
+    syncInputs();
+  </script>
+</body>
+</html>
